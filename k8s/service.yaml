@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: apuestas-service
+  labels:
+    app: apuestas-service
+spec:
+  type: ClusterIP            # Solo accesible desde dentro del clúster
+  selector:
+    app: apuestas-service
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8005             # El DNS interno responderá en este puerto
+      targetPort: 8005
